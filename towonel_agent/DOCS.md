@@ -35,7 +35,7 @@ You need:
    ```
 
 3. Restart Home Assistant.
-4. In the app store, add the repository `https://github.com/RonaldPhilipsen/hass-towonel-agent#stable`. The part `#stable` is necessary, because the branch `main` has no version.
+4. In the app store, add the repository `https://github.com/RonaldPhilipsen/hass-towonel-agent`.
 5. Install the app.
 6. Fill in the configuration, and turn on "Watchdog".
 7. Start the app.
