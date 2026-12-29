@@ -2,7 +2,7 @@
 name: Towonel agent
 # The release sets the version (cmd/release). Home Assistant reads the
 # branch "stable".
-version: "0.0.0"
+version: "0.1.1"
 slug: towonel_agent
 description: Make Home Assistant reachable from the internet through your own Towonel server
 url: https://github.com/RonaldPhilipsen/hass-towonel-agent
