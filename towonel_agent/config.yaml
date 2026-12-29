@@ -1,0 +1,35 @@
+# https://developers.home-assistant.io/docs/apps/configuration
+name: Towonel agent
+# The release sets the version (cmd/release). Home Assistant reads the
+# branch "stable".
+version: "0.0.0"
+slug: towonel_agent
+description: Make Home Assistant reachable from the internet through your own Towonel server
+url: https://github.com/RonaldPhilipsen/hass-towonel-agent
+image: ghcr.io/ronaldphilipsen/hass-towonel-agent
+arch:
+  - aarch64
+  - amd64
+startup: application
+boot: auto
+stage: experimental
+# /tmp in memory. The copy of the private key is there.
+tmpfs: true
+map:
+  - type: ssl
+    read_only: true
+options:
+  invite_token: null
+  hostname: null
+  trusted_edges: []
+  certfile: fullchain.pem
+  keyfile: privkey.pem
+  log_level: info
+schema:
+  invite_token: password
+  hostname: str
+  trusted_edges:
+    - match(^[0-9a-f]{64}$)
+  certfile: str
+  keyfile: str
+  log_level: list(trace|debug|info|warn|error)

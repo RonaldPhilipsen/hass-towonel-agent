@@ -1,0 +1,32 @@
+version: "2"
+run:
+  build-tags: [e2e]
+linters:
+  enable:
+    - bodyclose
+    - errorlint
+    - gocritic
+    - gosec
+    - misspell
+    - nolintlint
+    - revive
+    - unconvert
+    - unparam
+    - usetesting
+  settings:
+    gosec:
+      excludes:
+        # The programs run commands, read files and send requests that come from
+        # their own configuration, not from a visitor.
+        - G204
+        - G304
+        - G704
+  exclusions:
+    presets: [std-error-handling]
+    rules:
+      # The tests run Docker and Git with their own arguments, and write files
+      # that the containers must read.
+      - path: _test\.go
+        linters: [gosec]
+formatters:
+  enable: [gofumpt, goimports]

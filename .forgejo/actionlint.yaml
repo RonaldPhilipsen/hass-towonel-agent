@@ -1,0 +1,4 @@
+# Labels of the runners on git.rphilipsen.nl
+self-hosted-runner:
+  labels:
+    - docker

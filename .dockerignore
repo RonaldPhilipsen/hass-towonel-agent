@@ -1,0 +1,4 @@
+*
+!Caddyfile
+!cmd/app
+!go.mod

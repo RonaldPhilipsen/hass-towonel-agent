@@ -1,0 +1,19 @@
+configuration:
+  invite_token:
+    name: Invite token
+    description: The token from "towonel invite create". It starts with tt_inv_2_.
+  hostname:
+    name: Hostname
+    description: The public name of Home Assistant, for example hass.example.com.
+  trusted_edges:
+    name: Trusted edges
+    description: The public keys of your Towonel servers. The app connects to no other server. If the list is empty, the app trusts each server that the hub gives.
+  certfile:
+    name: Certificate file
+    description: The certificate for the hostname, with its chain. A file in /ssl.
+  keyfile:
+    name: Private key file
+    description: The private key of the certificate. A file in /ssl.
+  log_level:
+    name: Log level
+    description: How much the app writes to its log.

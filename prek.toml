@@ -1,0 +1,48 @@
+default_install_hook_types = ["pre-commit", "pre-push"]
+default_stages = ["pre-commit"]
+
+[[repos]]
+repo = "builtin"
+hooks = [
+  { id = "check-added-large-files" },
+  { id = "check-merge-conflict" },
+  { id = "detect-private-key" },
+  { id = "end-of-file-fixer" },
+  { id = "trailing-whitespace" },
+]
+
+[[repos]]
+repo = "https://github.com/golangci/golangci-lint"
+rev = "v2.16.0"
+hooks = [{ id = "golangci-lint-fmt" }, { id = "golangci-lint-full" }]
+
+[[repos]]
+repo = "https://github.com/oxc-project/mirrors-oxfmt"
+rev = "v0.85.0"
+hooks = [{ id = "oxfmt", types_or = ["javascript", "json", "markdown", "toml", "ts", "yaml"] }]
+
+[[repos]]
+repo = "https://github.com/oxc-project/mirrors-oxlint"
+rev = "v1.100.0"
+hooks = [{ id = "oxlint" }]
+
+[[repos]]
+repo = "local"
+
+# actionlint runs shellcheck on the scripts in the workflows.
+[[repos.hooks]]
+id = "actionlint"
+name = "actionlint"
+entry = "actionlint -config-file .forgejo/actionlint.yaml"
+language = "python"
+additional_dependencies = ["actionlint-py==1.7.12.25", "shellcheck-py==0.12.0.1"]
+files = "^\\.forgejo/workflows/"
+
+[[repos.hooks]]
+id = "go-test"
+name = "go test"
+entry = "go test ./..."
+language = "system"
+stages = ["pre-push"]
+types = ["go"]
+pass_filenames = false

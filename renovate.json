@@ -1,0 +1,45 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:best-practices"],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "The server image in the end-to-end tests",
+      "managerFilePatterns": ["/^e2e/.+\\.go$/"],
+      "matchStrings": [
+        "Image = \"(?<depName>[a-z0-9./-]+):(?<currentValue>[^@\"]+)@(?<currentDigest>sha256:[0-9a-f]{64})\""
+      ],
+      "datasourceTemplate": "docker"
+    },
+    {
+      "customType": "regex",
+      "description": "The hook repositories of prek",
+      "managerFilePatterns": ["/^prek\\.toml$/"],
+      "matchStrings": [
+        "repo = \"https://github\\.com/(?<depName>[^\"]+)\"\\s+rev = \"(?<currentValue>[^\"]+)\""
+      ],
+      "datasourceTemplate": "github-tags"
+    },
+    {
+      "customType": "regex",
+      "description": "The Python packages in the hooks of prek",
+      "managerFilePatterns": ["/^prek\\.toml$/"],
+      "matchStrings": ["\"(?<depName>[a-z-]+)==(?<currentValue>[0-9.]+)\""],
+      "datasourceTemplate": "pypi",
+      "versioningTemplate": "pep440"
+    }
+  ],
+  "packageRules": [
+    {
+      "description": "A new image needs a new version of the app, and semVersie makes one for a fix",
+      "matchManagers": ["dockerfile"],
+      "semanticCommitType": "fix"
+    },
+    {
+      "description": "The agent and the server in the tests change together",
+      "matchPackageNames": ["git.ow-ops.eu/towonel/**"],
+      "groupName": "towonel",
+      "semanticCommitType": "fix"
+    }
+  ]
+}

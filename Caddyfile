@@ -1,0 +1,39 @@
+# The Towonel agent connects to port 8443 and starts each connection with a
+# PROXY protocol header, which carries the address of the visitor. Only
+# programs in this container can reach the port.
+{
+	# The app reloads Caddy through this socket after a certificate renewal.
+	admin unix/{$RUN_DIR}/admin.sock|0600
+	persist_config off
+	auto_https off
+	grace_period 5s
+	log {
+		level {$CADDY_LOG_LEVEL}
+	}
+	servers {
+		protocols h1 h2
+		listener_wrappers {
+			proxy_protocol {
+				timeout 5s
+				# Refuse a connection without the header, because Home Assistant
+				# would see 127.0.0.1 as the visitor.
+				fallback_policy REQUIRE
+			}
+			tls
+		}
+	}
+}
+
+https://{$HASS_HOSTNAME}:8443 {
+	bind 127.0.0.1
+	tls {$RUN_DIR}/fullchain.pem {$RUN_DIR}/privkey.pem
+
+	# Caddy removes an X-Forwarded-For header from the visitor and sets its own.
+	reverse_proxy https://homeassistant:443 {
+		header_up Host {host}
+		transport http {
+			tls_server_name {$HASS_HOSTNAME}
+			versions 1.1
+		}
+	}
+}
