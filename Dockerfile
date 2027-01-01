@@ -38,6 +38,7 @@ LABEL \
     io.hass.type="app" \
     io.hass.version="${VERSION}" \
     org.opencontainers.image.title="Towonel agent for Home Assistant" \
+    org.opencontainers.image.description="Home Assistant app that runs a Towonel agent, so Home Assistant is reachable from the internet through your own server" \
     org.opencontainers.image.source="https://github.com/RonaldPhilipsen/hass-towonel-agent" \
     org.opencontainers.image.licenses="MIT" \
     org.opencontainers.image.version="${VERSION}"
